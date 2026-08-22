@@ -38,6 +38,13 @@
       accentColor: 'rgba(38,198,218,0.1)',
     },
     {
+      icon: '🎤',
+      title: 'Audio synchronization',
+      description:
+        'Display the right slide at the right moment with audio sync based on what is being spoken at the moment',
+      accentColor: 'rgba(38,198,218,0.1)',
+    },
+    {
       icon: '🎶',
       title: 'Music Playback',
       description:

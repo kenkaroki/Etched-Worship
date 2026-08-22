@@ -545,8 +545,8 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
           Expanded(
             child: Text(
               isSyncing
-                  ? "Sync with AI — ON, listening for this queue"
-                  : "Sync with AI",
+                  ? "Audio Sync — ON, listening for this queue"
+                  : "Sync Audio",
               style: TextStyle(
                 fontWeight: isSyncing ? FontWeight.bold : FontWeight.normal,
                 color: isSyncing ? AppColors.primaryDark : Colors.grey.shade800,

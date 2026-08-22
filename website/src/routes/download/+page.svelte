@@ -46,9 +46,9 @@
 
   // ── Requirements data ─────────────────────────────────────
   const requirements = [
-    { label: 'OS',      value: 'Windows 10+, macOS 12+, Ubuntu 20.04+' },
+    { label: 'OS',      value: 'Windows 10+, macOS(not sure of version) , linux(not sure of version)' },
     { label: 'RAM',     value: '4 GB minimum, 8 GB recommended'          },
-    { label: 'Storage', value: '70 MB free disk space'                   },
+    { label: 'Storage', value: '300 MB free disk space'                   },
     { label: 'Display', value: 'Dual / Extended display recommended for projection'  },
   ] as const;
 
