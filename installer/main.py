@@ -177,7 +177,7 @@ class DestinationPage(ctk.CTkFrame):
                 text="⚠ This location normally requires admin/root access to read and write.\n"
                      "The app won't work unless it's run with elevated privileges -- the installer "
                      "will set the launcher to request that automatically, but expect a permissions "
-                     "prompt each time you open the app."
+                     "prompt each time you open the app.".capitalize()
             )
         else:
             self.warning_label.configure(text="")
@@ -289,11 +289,11 @@ class ProgressPage(ctk.CTkFrame):
                 if needs_admin:
                     # Path needs admin rights (e.g. under /Applications with
                     # restrictive permissions) -- prompt for credentials via osascript.
-                    f.write('osascript -e \'do shell script "open \\"$DIR/canvas/canvas.app\\" '
-                            '; open \\"$DIR/control_panel/control_pannel.app\\"" '
-                            'with administrator privileges\'\n')
+                    f.write(
+                        "osascript -e 'do shell script \"open \\\"$DIR/control_panel/control_panel.app\\\"\" "
+                        "with administrator privileges'\n"
+                    )
                 else:
-                    f.write('open "$DIR/canvas/canvas.app"\n')
                     f.write('open "$DIR/control_panel/control_pannel.app"\n')
             os.chmod(launcher_path, 0o755)
             return launcher_path
@@ -306,10 +306,8 @@ class ProgressPage(ctk.CTkFrame):
                 if needs_admin:
                     # Path needs root (e.g. under /usr or /opt) -- elevate via
                     # pkexec, falling back to sudo if pkexec isn't available.
-                    f.write('(pkexec "$DIR/canvas/canvas" || sudo "$DIR/canvas/canvas") &\n')
                     f.write('(pkexec "$DIR/control_panel/control_pannel" || sudo "$DIR/control_panel/control_pannel") &\n')
                 else:
-                    f.write('"$DIR/canvas/canvas" &\n')
                     f.write('"$DIR/control_panel/control_pannel" &\n')
             os.chmod(launcher_path, 0o755)
             return launcher_path
