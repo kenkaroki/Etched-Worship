@@ -1,11 +1,23 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:window_manager/window_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:canvas/services/stack_reader.dart';
 
-void main() {
+void main() async{
+  WidgetsFlutterBinding.ensureInitialized();
+  await windowManager.ensureInitialized();
+
+  WindowOptions windowOptions = const WindowOptions(
+    titleBarStyle: TitleBarStyle.hidden, // Hides the bar while keeping window controls
+  );
+
+  windowManager.waitUntilReadyToShow(windowOptions, () async {
+    await windowManager.show();
+    await windowManager.focus();
+  });
   runApp(const EtchedWorshipCanvas());
 }
 
