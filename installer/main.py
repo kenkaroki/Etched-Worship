@@ -257,7 +257,6 @@ class ProgressPage(ctk.CTkFrame):
             bat_path = os.path.join(target_dir, "Etched Worship.bat")
             with open(bat_path, "w", newline="\r\n") as f:
                 f.write("@echo off\r\n")
-                f.write('start "" "%~dp0canvas\\canvas.exe"\r\n')
                 f.write('start "" "%~dp0control_panel\\control_pannel.exe"\r\n')
 
             # VBScript wrapper — shortcut points here so no CMD window flashes.
