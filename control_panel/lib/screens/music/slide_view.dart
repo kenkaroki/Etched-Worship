@@ -15,7 +15,8 @@ final RegExp _colorTagPattern = RegExp(
 /// "text<||COLOR: #rrggbb||>"
 String encodeSlideText(String text, Color color) {
   final hex = "#${color.value.toRadixString(16).substring(2)}";
-  return "$text<||COLOR: $hex||>";
+  final normalized = text.replaceAll('\r\n', '\n').replaceAll('\r', '\n');
+  return "$normalized<||COLOR: $hex||>";
 }
 
 /// Decodes a stored slide string back into its raw text and Color.

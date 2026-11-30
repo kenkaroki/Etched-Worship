@@ -94,7 +94,7 @@ class _AddMediaState extends State<AddMedia> {
       context: context,
       builder: (_) => SaveDialog(
         slideType: slideType!,
-        text: textController.text,
+        text: textController.text.replaceAll('\r\n', '\n').replaceAll('\r', '\n'),
         textColor: selectedTextColor,
         imagePath: pickedImagePath,
         background: selectedBackground,
@@ -492,7 +492,12 @@ class _SaveDialogState extends State<SaveDialog> {
 
    if (widget.slideType == "text") {
       final hexColor = colorToHex(widget.textColor);
-      final formattedContent = "text:${widget.text}<||COLOR:$hexColor||>";
+      final normalizedText = widget.text
+    .replaceAll('\r\n', '\n')
+    .replaceAll('\r', '\n');
+
+final formattedContent =
+    "text:$normalizedText<||COLOR:$hexColor||>";
 
       QueueManager.addSlide(
         selectedQueue!,
