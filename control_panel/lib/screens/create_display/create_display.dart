@@ -94,7 +94,7 @@ class _AddMediaState extends State<AddMedia> {
       context: context,
       builder: (_) => SaveDialog(
         slideType: slideType!,
-        text: textController.text.replaceAll('\r\n', '\n').replaceAll('\r', '\n'),
+        text: textController.text.replaceAll('\r\n', '\n').replaceAll('\r', '\n'),// remove \r cause some os called windows decides to add it when copying from chrome
         textColor: selectedTextColor,
         imagePath: pickedImagePath,
         background: selectedBackground,

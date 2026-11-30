@@ -15,7 +15,8 @@ final RegExp _colorTagPattern = RegExp(
 /// "text<||COLOR: #rrggbb||>"
 String encodeSlideText(String text, Color color) {
   final hex = "#${color.value.toRadixString(16).substring(2)}";
-  final normalized = text.replaceAll('\r\n', '\n').replaceAll('\r', '\n');
+  final normalized = text.replaceAll('\r\n', '\n').replaceAll('\r', '\n'); // remove \r cause some os called windows decides to add it when copying from chrome
+  debugPrint("encode slide text:{normalized}");
   return "$normalized<||COLOR: $hex||>";
 }
 
